@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>schoMED</title>
+<meta name="claude:search" content="Türkiye'deki 6 yıllık tıp eğitimi için komite ve staj düzeninde bilgi kartı uygulaması. Kayıt sayfası, 118 üniversitelik fakülte listesi, kaydırmalı kartlar, süreli örnek sınav, fakülteler arası skor tablosu, aralıklı tekrar ve kendi kartını ekleme içerir. Pembe ve mor bir doku kesiti, öğrenilen her kartla boyanır. Medical school flashcards and quiz app in Turkish, similar to Anki.">
+<meta name="theme-color" content="#F8CFDC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2E1D5E" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="schoMED">
+<style>
+html,body{height:100%;margin:0;background:#fff;-webkit-text-size-adjust:100%}
+body{overflow:hidden;overscroll-behavior:none}
+#root{display:flex;height:100%;flex:1}
+#bekle{margin:auto;font:600 17px -apple-system,system-ui,sans-serif;color:#4A2D9C}
+:focus-visible{outline:3px solid #C92F68;outline-offset:2px}
+@media(prefers-color-scheme:dark){html,body{background:#160F2B}#bekle{color:#F58FB1}:focus-visible{outline-color:#FF9DBC}}
+</style>
+</head>
+<body>
+<div id="root"><p id="bekle">Kartlar yükleniyor</p></div>
+<script>
+// Ana ekrana eklenen sürüm internetsiz de açılır. claude.ai içinde bu adım atlanır.
+if (!window.claude && 'serviceWorker' in navigator && isSecureContext && self === top) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.storage?.persist?.().catch(() => {}); // kayıtların yer açmak için silinmesini önler
+}
+</script>
+<script src="app.js"></script>
+</body>
+</html>
